@@ -540,17 +540,24 @@ namespace rpc
     return 0;
   }
 
+  bool DaemonHandler::check_core_ready()
+  {
+    if(!m_p2p.get_payload_object().is_synchronized())
+    {
+      return false;
+    }
+    return true;
+  }
 
   void DaemonHandler::handle(const GetBlockTemplate::Request& req, GetBlockTemplate::Response& res)
   {
-/*
+
     if(!check_core_ready())
     {
       res.status  = Message::STATUS_FAILED; 
       res.error_details = "Core is busy";
       return;
     }
-*/
 
     if(req.reserve_size > 255)
     {
